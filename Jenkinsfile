@@ -1,42 +1,36 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs 'Node20'
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['DEV', 'QA', 'PROD'],
+            description: 'Select Environment'
+        )
     }
 
     stages {
-        stage('Checkout') {
+
+        stage('Generate Build File') {
             steps {
-                checkout scm
+                bat '''
+                echo Environment: %ENVIRONMENT% > build-info.txt
+                echo Build Number: %BUILD_NUMBER% >> build-info.txt
+                '''
             }
         }
 
-        stage('Install') {
+        stage('Display File') {
             steps {
-                bat 'npm install'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                bat 'npm run build'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                bat 'npm test'
+                bat 'type build-info.txt'
             }
         }
     }
 
     post {
         success {
-            echo 'Build Successful'
-        }
-        failure {
-            echo 'Build Failed'
+            archiveArtifacts artifacts: 'build-info.txt'
+            echo 'Artifact Archived Successfully'
         }
     }
 }
