@@ -1,36 +1,30 @@
 pipeline {
     agent any
 
-    parameters {
-        choice(
-            name: 'ENVIRONMENT',
-            choices: ['DEV', 'QA', 'PROD'],
-            description: 'Select Environment'
-        )
-    }
-
     stages {
 
-        stage('Generate Build File') {
+        stage('Install') {
             steps {
-                bat '''
-                echo Environment: %ENVIRONMENT% > build-info.txt
-                echo Build Number: %BUILD_NUMBER% >> build-info.txt
-                '''
+                echo 'Installing dependencies...'
             }
         }
 
-        stage('Display File') {
+        stage('Build') {
             steps {
-                bat 'type build-info.txt'
+                echo 'Building application...'
             }
         }
-    }
 
-    post {
-        success {
-            archiveArtifacts artifacts: 'build-info.txt'
-            echo 'Artifact Archived Successfully'
+        stage('Test') {
+            steps {
+                error('Unit Tests Failed!')
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+            }
         }
     }
 }
