@@ -11,9 +11,13 @@ pipeline {
     options {
         timestamps()
         disableConcurrentBuilds()
+        
         buildDiscarder(logRotator(
-            numToKeepStr: '10'
-        ))
+    numToKeepStr: '10',
+    daysToKeepStr: '30',
+    artifactNumToKeepStr: '5',
+    artifactDaysToKeepStr: '15'
+))
     }
 
     stages {
