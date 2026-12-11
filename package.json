@@ -2,6 +2,7 @@
   "name": "jenkins-learning",
   "version": "1.0.0",
   "scripts": {
+    "dev": "node src/app.js",
     "start": "node src/app.js",
     "build": "echo Build Successful",
     "test": "jest"

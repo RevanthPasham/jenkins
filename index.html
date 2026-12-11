@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Training for Construction Teams | Soaron Workshops</title>
+<meta name="description" content="Practical drone technology workshops for construction and infrastructure teams: flying, site applications, safety, maintenance and data. Enquire about corporate training.">
+<link rel="canonical" href="https://soaron.co/workshops">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soaron">
+<meta property="og:title" content="Drone Technology for the Construction Industry | Soaron">
+<meta property="og:description" content="Practical drone training for construction professionals and organisations.">
+<meta property="og:url" content="https://soaron.co/workshops">
+<meta property="og:image" content="https://soaron.co/assets/optimized/book-800.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* BRAND TOKENS: stand-ins. Replace with soaron.co values. */
+:root{
+  --ink:#0b1117; --ink-2:#131c25; --line:#2a3846;
+  --paper:#eef1f3; --line-l:#c3ccd3;
+  --text:#f3f6f8; --muted:#a6b4c0; --text-l:#0b1117; --muted-l:#46555f;
+  --accent:#ff5a1f; --accent-ink:#0b1117; --accent-l:#b53a0b;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{background:var(--ink);color:var(--text);font:400 17px/1.6 var(--body);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(min(52px,12.5vw),6.6vw,108px);font-weight:800;line-height:.92}
+h2{font-size:clamp(min(40px,10vw),5vw,74px);font-weight:700;max-width:20ch}
+h3{font-size:clamp(25px,2.2vw,32px);font-weight:700}
+p{max-width:62ch}
+section{padding:clamp(72px,9vw,128px) var(--gutter)}
+.wrap{max-width:1296px;margin:0 auto}
+.light{background:var(--paper);color:var(--text-l)}
+.light .lead{color:var(--muted-l)}
+.lead{font-size:clamp(18px,1.45vw,20px);color:var(--muted);margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 28px;border:2px solid currentColor;background:transparent;color:inherit;font:700 19px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--text);color:var(--ink);border-color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--text);border-color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:10px 16px;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+header{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
+.bar{height:68px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font:800 28px/1 var(--display);letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+.logo img{height:30px}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:16px}
+nav li:not(:last-child) a:hover{color:var(--accent)}
+nav .btn{min-height:42px;padding:0 18px;font-size:17px}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);font:600 15px var(--body);padding:9px 14px}
+
+/* drawings */
+.art{width:100%;height:auto;fill:none;stroke:#8fa3b5;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.art *{vector-effect:non-scaling-stroke}
+.art .a{stroke:var(--accent);stroke-width:2.2}
+.art .f{fill:#1b2733}
+.art .dim{stroke:#3b4d5e}
+.art .dash{stroke-dasharray:4 6}
+.shot{position:relative}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.hero{padding-top:56px;padding-bottom:56px;min-height:calc(100svh - 68px);display:grid;align-items:center;
+  background-image:linear-gradient(var(--ink-2) 1px,transparent 1px),linear-gradient(90deg,var(--ink-2) 1px,transparent 1px);background-size:56px 56px}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.name{font:700 clamp(21px,2vw,27px)/1.15 var(--display);text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:56px;background:var(--line-l);border:2px solid var(--line-l)}
+.apps figure{background:var(--paper)}
+.apps .pic{background:var(--ink)}
+.apps figcaption{padding:18px 20px 26px}
+.apps h3{font-size:25px}
+.apps p{font-size:15px;color:var(--muted-l);margin-top:8px;line-height:1.5}
+
+.areas{margin-top:56px;border-top:1px solid var(--line)}
+.areas article{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+.areas .k{font:800 52px/.9 var(--display);color:var(--accent)}
+.areas p{color:var(--muted)}
+
+.hands{background:var(--ink-2)}
+.hands-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;margin-top:40px}
+.steps{list-style:none}
+.step{min-height:56vh;display:flex;flex-direction:column;justify-content:center;border-left:2px solid var(--line);padding:32px 0 32px 32px}
+.step.on{border-left-color:var(--accent)}
+.step small{font:700 20px var(--display);text-transform:uppercase;color:var(--accent)}
+.step p{color:var(--muted);margin-top:12px}
+.step .mini{display:none}
+.view{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;align-items:center}
+.view .shot{width:100%;aspect-ratio:4/3;background:var(--ink);border:1px solid var(--line)}
+.view .shot>div{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.view .shot>div.on{opacity:1}
+.view .art,.view img{width:100%;height:100%}
+
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.who ul{list-style:none;border-top:2px solid var(--text-l)}
+.who li{padding:16px 0;border-bottom:1px solid var(--line-l);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:baseline}
+.who strong{font:700 25px/1.1 var(--display);text-transform:uppercase}
+.who span{font-size:15px;color:var(--muted-l)}
+
+.why-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;margin-top:56px;align-items:start}
+.product{border:1px solid var(--line);background:var(--ink-2)}
+.product .shot{aspect-ratio:4/3;background:var(--ink)}
+.product .shot .art{height:100%}
+.product div+div{padding:28px}
+.product p{color:var(--muted);margin-top:10px}
+.why ul{list-style:none}
+.why li{padding:18px 0;border-bottom:1px solid var(--line)}
+.why li strong{display:block;font:700 24px/1.15 var(--display);text-transform:uppercase}
+.why li span{color:var(--muted);font-size:16px}
+
+.enquiry{background:var(--accent);color:var(--accent-ink)}
+.enq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.enquiry h2{font-size:clamp(min(40px,10vw),4.2vw,64px)}
+.enquiry .lead{color:var(--accent-ink)}
+.enquiry>.wrap a:hover{background:var(--ink);color:var(--text);border-color:var(--ink)}
+form{background:var(--ink);color:var(--text);padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px;scroll-margin-top:90px}
+form h3,.full{grid-column:1/-1}
+label{display:block;font-size:15px;font-weight:600}
+input,select,textarea{width:100%;margin-top:6px;min-height:50px;padding:10px 12px;background:var(--ink-2);border:1px solid #647789;border-radius:0;color:var(--text);font:400 16px var(--body)}
+textarea{min-height:100px;resize:vertical}
+input:user-invalid,select:user-invalid{border-color:var(--accent)}
+.note{font-size:14px;color:var(--muted)}
+#status{font-weight:600}
+#status:empty{display:none}
+
+.faq-list{margin-top:48px;max-width:920px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:700 25px/1.2 var(--display);text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:32px;line-height:.8}
+details[open] summary::after{content:"\2212"}
+details p,details ul{color:var(--muted);padding-bottom:20px}
+details ul{padding-left:20px;max-width:70ch}
+details li{margin-bottom:6px}
+
+footer{border-top:1px solid var(--line);padding:48px var(--gutter);display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;color:var(--muted);font-size:15px}
+footer a{display:inline-block;margin-right:22px}
+
+@media(max-width:1100px){.apps{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+  .menu{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--ink);border-bottom:1px solid var(--line);padding:12px var(--gutter) 24px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:stretch;gap:14px}
+  .hero .wrap,.hands-grid,.who,.why-grid,.enq-grid{grid-template-columns:minmax(0,1fr)}
+  .view{display:none}
+  .step{min-height:0;padding:28px 0 28px 22px}
+  .step .mini{display:block;margin-top:18px;background:var(--ink);border:1px solid var(--line);aspect-ratio:4/3;max-width:520px}
+  .step .mini .art,.step .mini img{width:100%;height:100%}
+}
+@media(max-width:620px){
+  .apps,form,.who li{grid-template-columns:minmax(0,1fr)}
+  .who li{gap:4px}
+  .areas article{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .areas article p{grid-column:2}
+  .areas .k{font-size:40px}
+  .actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Swap for the soaron.co navigation component. -->
+<header>
+  <div class="bar">
+    <a class="logo" id="logo" href="https://soaron.co/">Soaron</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="https://soaron.co/">Home</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#why">Why Soaron</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn primary" href="#corporate">Corporate enquiry</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="name">Drone technology for the construction industry</p>
+      <h1>Drones are changing how we build.</h1>
+      <p class="lead">Learn to operate, manage and apply drone technology across modern construction environments through practical, industry-focused workshops by Soaron.</p>
+      <div class="actions">
+        <a class="btn primary" href="#curriculum">Explore workshops</a>
+        <a class="btn" href="#corporate">Corporate training enquiry</a>
+      </div>
+    </div>
+    <div class="shot" data-photo="hero" data-art="hero"></div>
+  </div>
+</section>
+
+<section class="light" id="applications">
+  <div class="wrap">
+    <h2>Bring drone technology to your construction site.</h2>
+    <p class="lead">Drones give site teams a view of places that are slow, costly or risky to reach. Used well, they support better records, earlier detection of defects and less time spent working at height.</p>
+    <div class="apps" id="apps"></div>
+  </div>
+</section>
+
+<section id="curriculum">
+  <div class="wrap">
+    <h2>What your team will learn</h2>
+    <p class="lead">Six practical learning areas, connected to the work your people already do on site.</p>
+    <div class="areas">
+      <article><span class="k">A</span><h3>Drone fundamentals and flying</h3><p>Drone components, flight principles, controls, flight planning and supervised practical flying.</p></article>
+      <article><span class="k">B</span><h3>Construction drone applications</h3><p>How drones support site monitoring, inspection, surveying, progress tracking and infrastructure assessment.</p></article>
+      <article><span class="k">C</span><h3>Operational safety</h3><p>Site assessments, pre-flight checks, risk identification, safe operating practices, emergency procedures and Indian regulatory requirements.</p></article>
+      <article><span class="k">D</span><h3>Drone maintenance</h3><p>Equipment inspection, battery management, component handling, troubleshooting and preventive maintenance.</p></article>
+      <article><span class="k">E</span><h3>Data collection and site intelligence</h3><p>Aerial photography, site documentation, mapping concepts and interpreting drone-generated information.</p></article>
+      <article><span class="k">F</span><h3>Industrial drone operations</h3><p>Operational planning, equipment readiness, team coordination and fitting drone workflows into construction activities.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="hands" id="hands-on">
+  <div class="wrap">
+    <h2>Practical exposure, not just presentations.</h2>
+    <p class="lead">Your team handles the equipment, flies under supervision and practises the routines a site operation depends on.</p>
+    <div class="hands-grid">
+      <ol class="steps">
+        <li class="step"><small>Step 1</small><h3>Understand the equipment</h3><p>Identify the airframe, propulsion, batteries, controller and payload, and what each one does.</p></li>
+        <li class="step"><small>Step 2</small><h3>Prepare and inspect</h3><p>Work through a pre-flight inspection and assess the site before anything leaves the ground.</p></li>
+        <li class="step"><small>Step 3</small><h3>Learn the flight controls</h3><p>Understand the transmitter inputs and how the aircraft responds to each.</p></li>
+        <li class="step"><small>Step 4</small><h3>Fly under supervision</h3><p>Practise controlled take-off, hover, movement and landing in a managed area.</p></li>
+        <li class="step"><small>Step 5</small><h3>Observe the site and collect data</h3><p>Plan a pass, capture aerial imagery of a structure and review what it shows.</p></li>
+        <li class="step"><small>Step 6</small><h3>Inspect and maintain</h3><p>Check the equipment after flight, care for batteries and log faults.</p></li>
+      </ol>
+      <div class="view" aria-hidden="true"><div class="shot" id="view"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="who">
+  <div class="wrap who">
+    <div>
+      <h2>Who should attend</h2>
+      <p class="lead">Professional capability development for people who plan, deliver, inspect and maintain built assets.</p>
+      <div class="actions"><a class="btn primary" href="#corporate">Discuss training for your team</a></div>
+    </div>
+    <ul>
+      <li><strong>Civil engineers</strong><span>Inspection, survey and progress information</span></li>
+      <li><strong>Construction professionals</strong><span>Where drones fit into site workflows</span></li>
+      <li><strong>Project managers</strong><span>Planning, records and coordinating operations</span></li>
+      <li><strong>Site engineers</strong><span>Day-to-day flying and site observation</span></li>
+      <li><strong>Safety professionals</strong><span>Risk assessment and safe operating practice</span></li>
+      <li><strong>Infrastructure teams</strong><span>Monitoring bridges, towers and large assets</span></li>
+      <li><strong>Technical and maintenance staff</strong><span>Equipment care and troubleshooting</span></li>
+      <li><strong>Companies adopting drones</strong><span>Building in-house capability</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>Learn from a company building drone systems for construction.</h2>
+    <p class="lead">Soaron is a deep-tech robotics company, incubated at the IIT Madras Incubation Cell, building autonomous systems for high-rise construction, starting with drone-based exterior painting and surface coating.</p>
+    <div class="why-grid">
+      <div class="product">
+        <div class="shot" data-photo="colorown" data-art="colorown"></div>
+        <div>
+          <h3>Colorown Spray</h3>
+          <p>Our six-rotor spray drone for high-rise exteriors, supplied with paint through a hose from a ground pump. Developed to a TRL&nbsp;6 prototype.</p>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Real-world drone engineering</strong><span>Exposure to people who design and test these systems.</span></li>
+        <li><strong>Construction-focused applications</strong><span>Examples drawn from buildings and infrastructure.</span></li>
+        <li><strong>Practical operational learning</strong><span>Handling and flying, alongside the theory.</span></li>
+        <li><strong>Industrial drone systems</strong><span>How purpose-built aircraft differ from camera drones.</span></li>
+        <li><strong>Safety and maintenance awareness</strong><span>Checks, procedures and upkeep as part of the job.</span></li>
+        <li><strong>Application-driven training</strong><span>Starts from the site problem, then the drone.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="enquiry" id="corporate">
+  <div class="wrap enq-grid">
+    <div>
+      <h2>Preparing your construction team for drone technology?</h2>
+      <p class="lead">Organisations can enquire about training for technical teams and employees. Tell us about your sites, the people involved and what you want drones to do for you.</p>
+      <div class="actions"><a class="btn" id="contact" href="mailto:info@soaron.co">Email Soaron</a></div>
+    </div>
+    <form id="form">
+      <h3>Corporate training enquiry</h3>
+      <label>Company name<input name="Company" autocomplete="organization" required></label>
+      <label>Contact person<input name="Contact person" autocomplete="name" required></label>
+      <label>Email<input name="Email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="Phone" type="tel" autocomplete="tel" pattern="[+0-9 ()\-]{8,18}" title="8 to 18 digits; spaces and + are fine" required></label>
+      <label>Industry<select name="Industry" required><option value="">Choose one</option><option>Building construction</option><option>Real estate development</option><option>Infrastructure</option><option>Facility management and maintenance</option><option>Surveying and consulting</option><option>Industrial</option><option>Other</option></select></label>
+      <label>Number of participants<input name="Participants" type="number" min="1" inputmode="numeric" required></label>
+      <label class="full">Training requirements<select name="Training requirements" required><option value="">Choose the main need</option><option>Flying and operations</option><option>Site applications and data</option><option>Safety and regulations</option><option>Maintenance</option><option>All six learning areas</option><option>Not sure yet</option></select></label>
+      <label class="full">Additional information<textarea name="Additional information" placeholder="Site type, location, preferred timing"></textarea></label>
+      <button class="btn primary full" id="send">Discuss corporate training</button>
+      <p class="note full" id="how">This opens your email app with the details filled in. Press send there to reach us. We use your details only to reply about training.</p>
+      <p class="full" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Who can participate?</summary><p>The workshops are designed for civil engineers, construction and infrastructure professionals, project and site teams, safety officers and technical staff.</p></details>
+      <details><summary>Is prior drone experience required?</summary><p data-detail="experience">No prior drone experience is assumed. Training starts with fundamentals.</p></details>
+      <details><summary>Will participants get practical flying experience?</summary><p>Yes, supervised flight exercises are part of the workshop, subject to site suitability, weather, safety checks and airspace permissions.</p></details>
+      <details><summary>What construction applications are covered?</summary><p>Progress monitoring, high-rise and facade inspection, surveying and mapping, infrastructure monitoring, safety inspections, aerial documentation and industrial automation.</p></details>
+      <details><summary>Is drone safety included?</summary><p>Yes: site assessment, pre-flight checks, risk identification, safe operating practice and emergency procedures.</p></details>
+      <details><summary>Is maintenance covered?</summary><p>Yes: inspection, battery management, component handling, troubleshooting and preventive maintenance.</p></details>
+      <details><summary>Can companies arrange customised workshops?</summary><p data-detail="custom">Describe your requirements in the enquiry form and we will confirm what can be tailored.</p></details>
+      <details><summary>Can training be conducted at company premises?</summary><p data-detail="premises">Tell us your location in the enquiry. On-site delivery depends on the venue, safe flying space and airspace permissions, and will be confirmed case by case.</p></details>
+      <details><summary>What are the regulatory requirements?</summary>
+        <p>Civil drones are governed mainly by the Drone Rules, 2021 and amendments. In summary, as of December 2026:</p>
+        <ul>
+          <li>Flying for company work should be treated as commercial use. Above the nano class (250&nbsp;g), plan on a Remote Pilot Certificate from a DGCA-authorised training organisation.</li>
+          <li>Drones above the nano class used operationally generally need a DGCA type certificate, registration and third-party insurance.</li>
+          <li>Check the official airspace map before each flight; permissions differ between green, yellow and red zones.</li>
+        </ul>
+        <p>This is not legal advice, and a draft Civil Drone Bill (2025) could change the rules. Confirm with <a href="https://www.dgca.gov.in/">DGCA</a>. Attending a workshop does not by itself give anyone a Remote Pilot Certificate.</p>
+      </details>
+    </div>
+    <div class="actions"><a class="btn primary" href="#corporate">Discuss corporate training</a></div>
+  </div>
+</section>
+</main>
+
+<!-- Swap for the soaron.co footer component. -->
+<footer>
+  <div>Soaron Aerospace Innovations Pvt. Ltd.<br>Incubated at IIT Madras Incubation Cell</div>
+  <div><a href="https://soaron.co/">soaron.co</a><a href="mailto:info@soaron.co">info@soaron.co</a><a href="https://x.com/SoaronOfficial" rel="noopener">@SoaronOfficial</a></div>
+</footer>
+
+<script>
+/* EDIT ME */
+const CONFIG = {
+  formEndpoint: "",          // URL accepting a JSON POST. Empty = email draft.
+  email: "info@soaron.co",   // confirm this inbox is monitored
+  logo: "",
+  photos: {                  // real photos replace drawings when they load
+    hero:"", colorown:"https://soaron.co/assets/optimized/book-800.webp",
+    step1:"", step2:"", step3:"", step4:"", step5:"", step6:""
+  },
+  details: {}                // FAQ overrides: experience, custom, premises
+};
+
+(() => {
+const $ = (s,el=document) => el.querySelector(s), $$ = (s,el=document) => [...el.querySelectorAll(s)];
+
+/* ---------- drawing parts ---------- */
+const svg = (vb,body,label) => `<svg class="art" viewBox="${vb}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${body}</svg>`;
+const range = n => Array.from({length:n},(_,i) => i);
+/* side view drone centred on x,y */
+const drone = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="f" d="M-22-8h44l8 10-8 8h-44l-8-8z"/><path d="M-30 0L-70-8M30 0L70-8M-24 6L-46-4M24 6L46-4M-14 10l-8 18h-10M14 10l8 18h10M-70-8v-10M70-8v-10M-46-4v-10M46-4v-10"/><path class="a" d="M-94-19h48M46-19h48M-66-15h40M26-15h40"/></g>`;
+/* building: floors x cols; floors above 'done' are bare frame */
+const tower = (x,base,w,floors,fh,cols,done=floors) => range(floors+1).map(i => `<path d="M${x-6} ${base-i*fh}h${w+12}"/>`).join("")
+  + range(cols+1).map(c => `<path d="M${x+c*w/cols} ${base}v${-floors*fh}"/>`).join("")
+  + range(done).map(i => range(cols).map(c => `<path class="dim" d="M${x+c*w/cols+8} ${base-i*fh-7}h${w/cols-16}v${-(fh-14)}h${-(w/cols-16)}z"/>`).join("")).join("");
+const crane = (x,base,h,j) => `<path d="M${x-8} ${base}v${-h}M${x+8} ${base}v${-h}${range(Math.floor(h/24)).map(i=>`M${x-8} ${base-i*24}l16-24`).join("")}M${x-j} ${base-h}h${j+60}M${x} ${base-h-34}L${x-j} ${base-h}M${x} ${base-h-34}L${x+60} ${base-h}M${x} ${base-h}v-34M${x-j+40} ${base-h}v70"/><path class="a" d="M${x-j+28} ${base-h+70}h24v16h-24z"/>`;
+const person = (x,y) => `<circle cx="${x}" cy="${y-76}" r="10"/><path class="a" d="M${x-13} ${y-82}q13-16 26 0z"/><path d="M${x} ${y-66}v36l-14 30M${x} ${y-30}l14 30M${x-18} ${y-40}l18-18 24 12"/>`;
+const ground = y => `<path d="M10 ${y}h620"/>`;
+const radio = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="f" d="M-130-60h260l24 130q-30 34-60 0l-14-26h-160l-14 26q-30 34-60 0z"/><circle cx="-72" cy="-5" r="34"/><circle cx="72" cy="-5" r="34"/><circle class="a" cx="-72" cy="-17" r="11"/><circle class="a" cx="84" cy="-5" r="11"/><path d="M-26-36h52v34h-52zM-70-60v-40M70-60v-40"/></g>`;
+
+const colorown = svg("0 0 640 480",
+  ground(440) + tower(430,440,170,8,46,3) + drone(235,170,1.5)
+  + `<path class="a" d="M285 180h92"/><path class="a dash" d="M382 174l44-22M384 181h44M382 188l44 22"/><path class="a" d="M228 196C240 360 190 330 100 415"/><path class="f" d="M60 405h44v35H60z"/>`,
+  "Drawing of a six-rotor drone spraying a high-rise facade, fed by a hose from a ground pump");
+
+const ART = {
+  colorown,
+  hero: svg("0 0 640 600",
+    `<path d="M10 560h620"/>` + tower(300,560,230,11,40,4,7) + crane(580,560,500,350)
+    + drone(170,250,1.25) + `<path class="a" d="M212 258h72"/><path class="a dash" d="M286 252l20-12M288 259h18M286 266l20 12M164 280C170 470 140 440 80 535"/><path class="f" d="M45 525h40v35H45z"/>`
+    + drone(150,92,.8) + `<path class="a dash" d="M150 118L80 215M150 118L250 215M80 215h170"/>`,
+    "Drawing of drones inspecting and coating a high-rise building under construction, with a tower crane")
+};
+const STEPS = [
+  /* equipment, top view */
+  `<path d="M320 240L190 130M320 240L450 130M320 240L190 350M320 240L450 350M320 240H150M320 240h170"/><path class="f" d="M270 200h100l20 40-20 40H270l-20-40z"/>`
+   + [[190,130],[450,130],[190,350],[450,350],[150,240],[490,240]].map(([x,y])=>`<circle class="dim dash" cx="${x}" cy="${y}" r="52"/><circle class="f" cx="${x}" cy="${y}" r="14"/><path class="a" d="M${x-48} ${y-8}L${x+48} ${y+8}"/>`).join("")
+   + `<path class="a" d="M296 222h48v36h-48z"/>`,
+  /* pre-flight checklist */
+  ground(400) + drone(210,350,1.8) + `<path class="f" d="M390 70h200v280H390z"/><path d="M450 55h80v30h-80z"/>`
+   + range(6).map(i=>`<path d="M415 ${125+i*38}h18v18h-18zM450 ${134+i*38}h${110-i%3*18}"/>`+(i<4?`<path class="a" d="M417 ${132+i*38}l7 8 16-20"/>`:'')).join(""),
+  /* controls */
+  radio(320,260,1.35) + `<path class="a" d="M148 130v-40m-10 12l10-12 10 12M492 170h50m-12-10l12 10-12 10"/>`,
+  /* supervised flight */
+  ground(420) + drone(440,130,1.2) + `<path class="a dash" d="M440 405v-230M240 310L400 160"/><ellipse class="dim" cx="440" cy="420" rx="90" ry="14"/>`
+   + person(120,420) + person(210,420) + radio(240,358,.2),
+  /* site data */
+  tower(360,430,220,6,50,4,4) + ground(430) + drone(170,110,1.1) + `<path class="a dash" d="M190 135L355 160M190 135L355 330"/><path class="a" d="M60 60h480v50H100v60h200"/>`
+   + `<path class="f" d="M40 300h190v110H40z"/><path d="M55 390l40-45 30 28 30-50 60 67"/><path class="a" d="M140 315h44v34h-44z"/>`,
+  /* maintenance */
+  ground(420) + `<path class="f" d="M70 280h170v110H70z"/><path d="M95 280v-18h30v18M185 280v-18h30v18"/><path class="a" d="M95 355h24v-40h-24zM130 355h24v-40h-24zM165 355h24v-40h-24z"/>`
+   + drone(440,340,1.6) + `<path d="M420 100a44 44 0 0 0-40 60l-60 62 28 28 60-62a44 44 0 0 0 58-54l-28 28-30-30 28-28z"/><circle class="a" cx="335" cy="236" r="7"/>`
+];
+STEPS.forEach((b,i) => ART["step"+(i+1)] = svg("0 0 640 480",b));
+
+/* ---------- applications ---------- */
+const g = y => `<path d="M10 ${y}h300"/>`;
+const APPS = [
+ ["Progress monitoring","Dated aerial views to compare work on site against the programme.",tower(70,180,130,5,24,3,3)+crane(260,180,140,150)+g(180)],
+ ["High-rise inspection","Close views of upper floors without erecting access first.",tower(180,180,100,7,22,3)+drone(90,60,.65)+`<path class="a dash" d="M106 68l68-30M106 68l68 40"/>`+g(180)],
+ ["Facade inspection","Imagery that helps teams locate cracks, seepage and finish defects.",tower(40,180,240,4,42,5)+`<path class="a" d="M142 70l10 16-6 10 12 18"/><circle class="a" cx="152" cy="92" r="34"/>`+g(180)],
+ ["Surveying and mapping","Overlapping images processed into site maps and 3D models.",`<path d="M20 120l90-30 100 35 90-30M20 150l90-30 100 35 90-30M20 180l90-30 100 35 90-30M20 120v60M110 90v60M210 125v60M300 95v60"/><path class="a" d="M50 30h220v22H50v22h220"/>`+drone(268,74,.35)],
+ ["Infrastructure monitoring","Repeatable views of bridges, towers and other large assets.",`<path d="M10 120h300M60 120v60M260 120v60M10 120Q60 40 110 120Q160 40 210 120Q260 40 310 120M110 80v40M210 80v40"/>`+drone(160,40,.55)],
+ ["Safety inspections","Check edges, scaffolds and hard-to-reach areas from a distance.",`<path d="M180 30v150M240 30v150M300 30v150M180 70h120M180 115h120M180 160h120M180 70l60 45M240 115l60 45"/>`+drone(80,80,.65)+`<path class="a" d="M240 40l22 38h-44zM240 54v10M240 71v1"/>`+g(180)],
+ ["Aerial documentation","Photo and video records for reporting, handover and client updates.",`<path d="M60 40h200v130H60zM75 55h170v100H75z"/><path d="M75 140l45-50 30 30 40-55 55 65"/><path class="a" d="M45 60V25h35M240 25h35v35M275 150v35h-35M80 185H45v-35"/>`],
+ ["Industrial automation","Robotic systems for repeatable work at height, such as spray coating.",tower(200,180,90,6,25,2)+drone(95,80,.7)+`<path class="a" d="M120 85h45"/><path class="a dash" d="M168 80l28-10M170 86h26M168 92l28 10M90 100C95 170 60 150 35 170"/><path d="M20 165h22v15H20z"/>`+g(180)]
+];
+$("#apps").innerHTML = APPS.map(([t,d,b]) => `<figure><div class="pic">${svg("0 0 320 200",b)}</div><figcaption><h3>${t}</h3><p>${d}</p></figcaption></figure>`).join("");
+
+/* photos sit over drawings and only appear if they load */
+const photo = (el,key,alt) => { const src = CONFIG.photos[key]; if (!src) return;
+  const i = new Image(); i.alt = alt; i.onload = () => el.append(i); i.src = src; };
+$$("[data-art]").forEach(e => { e.innerHTML = ART[e.dataset.art]; photo(e,e.dataset.photo, e.dataset.photo==="colorown"?"Soaron Colorown spray drone":"Drone operating at a construction site"); });
+
+/* hands-on steps */
+const view = $("#view"), steps = $$(".step");
+steps.forEach((s,i) => {
+  const key = "step"+(i+1), title = $("h3",s).textContent;
+  const big = document.createElement("div"); big.innerHTML = ART[key]; view.append(big); photo(big,key,title);
+  const mini = document.createElement("div"); mini.className = "mini shot"; mini.innerHTML = ART[key]; s.append(mini); photo(mini,key,title);
+});
+const go = s => steps.forEach((x,i) => { x.classList.toggle("on",x===s); view.children[i].classList.toggle("on",x===s); });
+go(steps[0]);
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && go(e.target)), {rootMargin:"-48% 0px -48% 0px"});
+steps.forEach(s => io.observe(s));
+
+$$("[data-detail]").forEach(e => { const v = CONFIG.details[e.dataset.detail]; if (v) e.textContent = v; });
+if (CONFIG.logo) $("#logo").innerHTML = `<img src="${CONFIG.logo}" alt="Soaron">`;
+$("#contact").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Corporate drone training")}`;
+
+const menu = $(".menu"), nav = $("#nav");
+const toggle = o => { nav.classList.toggle("open",o); menu.setAttribute("aria-expanded",o); };
+menu.onclick = () => toggle(!nav.classList.contains("open"));
+$$("a",nav).forEach(a => a.addEventListener("click", () => toggle(false)));
+addEventListener("keydown", e => e.key === "Escape" && toggle(false));
+
+const form = $("#form"), status = $("#status"), send = $("#send");
+if (CONFIG.formEndpoint) $("#how").textContent = "We use your details only to reply about training.";
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  if (!CONFIG.formEndpoint) {
+    const body = Object.entries(data).map(([k,v]) => `${k}: ${v}`).join("\n");
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Corporate training: "+data.Company)}&body=${encodeURIComponent(body)}`;
+    status.textContent = `Not sent yet: press send in your email app. If nothing opened, write to ${CONFIG.email}.`;
+    return;
+  }
+  send.disabled = true; status.textContent = "Sending…";
+  try {
+    const r = await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    if (!r.ok) throw 0;
+    form.reset(); status.textContent = "Enquiry sent. We will be in touch.";
+  } catch { status.textContent = `The enquiry did not send. Try again or write to ${CONFIG.email}.`; }
+  send.disabled = false;
+});
+})();
+</script>
+</body>
+</html>

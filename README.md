@@ -7,10 +7,14 @@ A minimal Node.js project for learning Jenkins pipelines. The app exports an
 
 ```shell
 npm install
+npm run dev
 npm start
 npm run build
 npm test
 ```
+
+The app listens on port `3000` by default. Set the `PORT` environment
+variable to use a different port.
 
 ## Jenkins
 
