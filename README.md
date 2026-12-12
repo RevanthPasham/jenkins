@@ -1,20 +1,29 @@
 # jenkins-learning
 
-A minimal Node.js project for learning Jenkins pipelines. The app exports an
-`add` function and includes a Jest test.
+A React and TypeScript frontend with a TypeScript HTTP API backend, for learning
+Jenkins pipelines.
 
 ## Run locally
 
 ```shell
 npm install
 npm run dev
-npm start
 npm run build
 npm test
 ```
 
-The app listens on port `3000` by default. Set the `PORT` environment
-variable to use a different port.
+`npm run dev` starts both applications and prints their URLs:
+
+- Frontend: http://localhost:5173
+- Backend: http://localhost:3000
+
+The frontend requests `GET /api/health`; Vite proxies it to the backend. This
+API runs without a database. Set the `PORT` environment variable to change the
+backend port.
+
+Run `npm run build` before `npm start` to compile and start the backend.
+Start either development process independently with `npm run dev:backend` and
+`npm run dev:frontend`.
 
 ## Jenkins
 
