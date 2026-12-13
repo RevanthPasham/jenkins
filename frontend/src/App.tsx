@@ -18,9 +18,16 @@ export default function App() {
   const [serverStatus, setServerStatus] = useState('Checking backend...');
 
   useEffect(() => {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '');
+    if (!apiBaseUrl) {
+      console.error('Missing required environment value: VITE_API_BASE_URL');
+      setServerStatus('Backend API base URL is not configured');
+      return;
+    }
+
     const controller = new AbortController();
 
-    fetch('/api/health', { signal: controller.signal })
+    fetch(`${apiBaseUrl}/health`, { signal: controller.signal })
       .then(async (response) => {
         const data: unknown = await response.json();
         if (!response.ok || !isHealthResponse(data)) {
