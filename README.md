@@ -1,41 +1,28 @@
 # jenkins-learning
 
-A React and TypeScript frontend with a TypeScript HTTP API backend, for learning
-Jenkins pipelines.
+The MERN application is organized as one web frontend, a nested admin frontend,
+and one backend API. The original source project remains in `MERN/`.
 
 ## Run locally
 
+Install dependencies:
+
 ```shell
-npm install
-npm ci --prefix backend
 npm ci --prefix frontend
-npm run dev
-npm run build
-npm test
+npm ci --prefix frontend/admin
+npm ci --prefix backend
 ```
 
-`npm run dev` starts both applications and prints their URLs:
+Run `npm run dev` in separate terminals from `frontend/`, `frontend/admin/`,
+and `backend/`. The web frontend, admin frontend, and API default to ports
+5173, 5174, and 4000. The backend exposes `GET /api/health`; database-backed
+operations require `DATABASE_URL`.
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:3000
-
-The frontend requests `GET ${VITE_API_BASE_URL}/health`. Copy
-`frontend/.env.example` to `frontend/.env` for local development; its `/api`
-base URL uses Vite's proxy. Set `VITE_API_BASE_URL` to the backend API base URL
-(including `/api`) when building for deployment.
-
-Copy `backend/.env.example` to `backend/.env` and set `NODE_ENV` to `staging`
-or `production` and `PORT` to the backend's listening port. Both values are
-required; the backend logs an error and does not start if they are missing or
-invalid. For local Vite development, set `frontend/.env`'s `PORT` to the same
-port so the proxy can reach the backend. This API runs without a database.
-
-Run `npm run build` before `npm start` to compile and start the backend.
-Start either development process independently with `npm run dev:backend` and
-`npm run dev:frontend`.
+Both frontends use `VITE_API_URL` as the API base URL (including `/api`), and
+default to `http://localhost:4000/api` for local development.
 
 ## Jenkins
 
-The root `Jenkinsfile` checks out the repository, installs dependencies, builds,
-and runs tests. Configure the Jenkins NodeJS tool with the name `Node20`. The
-pipeline uses Windows `bat` steps.
+The root `Jenkinsfile` is retained from the Jenkins learning project and may
+need adjustment for the new project layout. Configure the Jenkins NodeJS tool
+with the name `Node20`. The pipeline uses Windows `bat` steps.
